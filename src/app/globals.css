@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: var(--font-inter), "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-sand-50 text-ink-800 antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    @apply text-ink-950;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    @apply bg-sand-300 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ink-900 ring-offset-2 ring-offset-sand-50;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-500;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink-950 text-sand-50 hover:bg-ink-800;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-300 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-700 hover:text-ink-950;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-ink-900 focus:outline-none focus:ring-1 focus:ring-ink-900;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-ink-600;
+  }
+
+  .prose-policy {
+    @apply text-[15px] leading-7 text-ink-700;
+  }
+
+  .prose-policy h2 {
+    @apply mb-3 mt-10 text-xl font-semibold text-ink-950;
+  }
+
+  .prose-policy h3 {
+    @apply mb-2 mt-6 text-base font-semibold text-ink-900;
+  }
+
+  .prose-policy p {
+    @apply mb-4;
+  }
+
+  .prose-policy ul {
+    @apply mb-4 list-disc space-y-2 pl-5;
+  }
+
+  .prose-policy a {
+    @apply text-ink-950 underline decoration-sand-400 decoration-2 underline-offset-2 hover:decoration-ink-900;
+  }
+
+  /* Marks a value the business owner still has to supply. */
+  .tbc {
+    @apply inline-flex items-center gap-1 rounded border border-dashed border-ink-300 bg-ink-50 px-1.5 py-0.5 text-[12px] font-medium text-ink-500;
+  }
+
+  .price-tag {
+    @apply text-sm font-semibold tracking-tight text-ink-900;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
