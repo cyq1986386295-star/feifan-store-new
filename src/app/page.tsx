@@ -12,7 +12,6 @@ import {
 import { featuredProducts, productCategories, products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductImage } from "@/components/ProductImage";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -61,8 +60,6 @@ const promises = [
 ];
 
 export default function HomePage() {
-  const heroPrimary = products[1];
-  const heroSecondary = products[3];
   return (
     <>
       {/* Hero */}
@@ -100,26 +97,49 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="overflow-hidden rounded-2xl border border-ink-100">
-                <ProductImage
-                  product={heroPrimary}
-                  className="aspect-[4/5] w-full"
-                  priority
-                  sizes="(min-width: 1024px) 40vw, 50vw"
-                />
+          <div className="relative isolate min-h-[360px] overflow-hidden rounded-[2rem] border border-ink-200 bg-ink-950 p-6 shadow-[0_24px_70px_-32px_rgba(30,27,24,0.65)] sm:min-h-[430px] sm:p-8">
+            <div
+              className="absolute inset-0 -z-10 opacity-80"
+              aria-hidden="true"
+              style={{
+                background:
+                  "radial-gradient(circle at 18% 18%, rgba(236, 211, 174, 0.9), transparent 28%), radial-gradient(circle at 84% 22%, rgba(151, 177, 161, 0.85), transparent 27%), linear-gradient(140deg, #25231f 0%, #51483d 48%, #8a9b8d 100%)"
+              }}
+            />
+            <div
+              className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/30 bg-white/10 blur-[1px] sm:h-80 sm:w-80"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full border border-sand-100/30 bg-sand-100/10 sm:h-80 sm:w-80"
+              aria-hidden="true"
+            />
+
+            <div className="relative flex h-full min-h-[308px] flex-col justify-between sm:min-h-[366px]">
+              <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-sand-50/80">
+                <span>From your artwork</span>
+                <span className="rounded-full border border-sand-50/40 px-3 py-1">Made for you</span>
               </div>
-              <div className="mt-8 overflow-hidden rounded-2xl border border-ink-100">
-                <ProductImage
-                  product={heroSecondary}
-                  className="aspect-[4/5] w-full"
-                  priority
-                  sizes="(min-width: 1024px) 40vw, 50vw"
-                />
+
+              <div className="relative mx-auto flex w-full max-w-[360px] flex-1 items-center justify-center py-8">
+                <div className="absolute h-40 w-40 rounded-full border border-sand-50/60 bg-sand-50/20 shadow-[0_12px_50px_rgba(255,255,255,0.14)] sm:h-52 sm:w-52" />
+                <div className="absolute h-32 w-32 rotate-6 rounded-[2.5rem] border border-white/65 bg-white/30 shadow-[0_18px_40px_rgba(20,18,15,0.22)] sm:h-44 sm:w-44" />
+                <div className="absolute h-24 w-24 -rotate-12 rounded-[2rem] border border-sand-50/80 bg-sand-50/55 sm:h-32 sm:w-32" />
+                <div className="relative z-10 flex h-20 w-20 -rotate-6 items-center justify-center rounded-[1.5rem] border border-ink-200/70 bg-sand-50 text-center text-[10px] font-semibold uppercase leading-4 tracking-[0.12em] text-ink-800 shadow-[0_16px_30px_rgba(20,18,15,0.3)] sm:h-28 sm:w-28 sm:text-[11px]">
+                  Your<br />
+                  design
+                </div>
+                <span className="absolute bottom-3 left-1/2 h-16 w-px -translate-x-1/2 bg-sand-50/70" aria-hidden="true" />
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-sand-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-800">
+                  Ceramic, personalised
+                </span>
+              </div>
+
+              <div className="max-w-xs">
+                <p className="font-display text-2xl leading-tight text-sand-50 sm:text-3xl">Your image, made tangible.</p>
+                <p className="mt-2 text-xs leading-5 text-sand-50/75">Share your artwork with FEIFAN and we turn the idea into a made-to-order ceramic gift.</p>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -151,8 +171,8 @@ export default function HomePage() {
             <p className="eyebrow">A first look</p>
             <h2 className="mt-3 text-3xl sm:text-4xl">Featured pieces</h2>
             <p className="mt-3 max-w-md text-[14px] leading-7 text-ink-600">
-              The complete first range: all ten printed keepsakes, shown here before prices and
-              photography are signed off.
+              The complete first range: ten personalised ceramic keepsakes, each listed at USD 60 per
+              piece before delivery.
             </p>
           </div>
           <Link
@@ -166,7 +186,7 @@ export default function HomePage() {
 
         <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
           {featuredProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} eager />
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
       </section>
@@ -209,9 +229,8 @@ export default function HomePage() {
               A personalised enquiry, not a checkout.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-7 text-ink-600">
-              Online card payments are not switched on yet - and we would rather say so than take an
-              order we cannot fulfil. Build a basket, send it over, and we will come back with a
-              confirmed price and delivery date.
+              Online payments are not currently available. Submit an enquiry to receive a written quote.
+              Build a basket, send it over, and we will confirm delivery availability and shipping charges.
             </p>
             <Link href="/contact" className="btn-primary mt-8">
               Start an enquiry
@@ -246,29 +265,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Transparency */}
       <section className="border-t border-ink-100 bg-sand-100">
         <div className="container-page py-14">
           <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
-              <p className="eyebrow">Still in progress</p>
-              <h2 className="mt-3 text-2xl sm:text-3xl">What is not finalised yet</h2>
+              <p className="eyebrow">Enquiry first</p>
+              <h2 className="mt-3 text-2xl sm:text-3xl">Clear steps before production</h2>
               <p className="mt-4 max-w-lg text-[14px] leading-7 text-ink-600">
-                This site is the first working version of the FEIFAN storefront. Product photography,
-                contact details and payment onboarding will continue to be refined as the business grows.
+                Online payments are not currently available. Submit an enquiry to receive a written quote.
+                We confirm the destination, shipping and artwork before production begins.
               </p>
             </div>
             <ul className="grid gap-2.5 text-[13px] text-ink-700 sm:grid-cols-2">
               {[
-                "High-resolution artwork submission after contact",
-                "Batch-order discounts",
-                "Delivery charges quoted per order",
-                "Returns address and process",
-                "Card payments (ANTOM)"
+                "USD 60 per item",
+                "Personalisation and packaging included",
+                "Shipping quoted separately",
+                "FedEx or UPS where available"
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-2 rounded-xl border border-dashed border-ink-300 bg-sand-50 px-3 py-2.5"
+                  className="flex items-center gap-2 rounded-xl border border-ink-200 bg-sand-50 px-3 py-2.5"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-sand-600" aria-hidden="true" />
                   {item}
